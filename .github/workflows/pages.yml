@@ -15,14 +15,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: read # check out the site's sources
 
+# One deployment at a time; a deployment in progress is never cancelled.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
   build:
+    name: Build and check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,12 +44,13 @@ jobs:
           path: public
 
   deploy:
+    name: Deploy to Pages
     needs: build
     runs-on: ubuntu-latest
     # Only the deploy job may publish to Pages.
     permissions:
-      pages: write
-      id-token: write
+      pages: write # publish the built site to Pages
+      id-token: write # prove to Pages that this workflow made the artifact
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
