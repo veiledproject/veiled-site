@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>The Veiled Project</title>
+  <rect width="32" height="32" rx="6" fill="#04060b"/>
+  <path fill="#eef4f9" d="M3 14 11 5 15 9 20 3 29 14H24L20 9 15.5 14.5 11 10.5 8 14Z"/>
+  <path fill="#8ec9f0" d="M3 18H8L11 21.5 15.5 17.5 20 23 24 18H29L20 29 15 23 11 27Z"/>
+</svg>

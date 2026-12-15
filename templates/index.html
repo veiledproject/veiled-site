@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Veiled Project</title>
+<meta name="description" content="Privacy by default: Huldra, vurl and Underneath, open-source software for anonymous networking.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="The Veiled Project">
+<meta property="og:image" content="{{ config.base_url }}/icon-512.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/page.css">
+</head>
+<body class="family">
+<div class="ice" aria-hidden="true"><canvas id="lurk"></canvas></div>
+<div class="directory">
+  <main>
+    <header>
+      <div class="runes"><span role="img" title="skjól: shelter, a cover (Old Norse)" aria-label="skjól, Old Norse for shelter, a cover">ᛋᚴᛁᚢᛚ</span></div>
+      <h1><span class="w1">Veiled</span> <span class="w2">Project</span></h1>
+      <p class="lede">Privacy by default.</p>
+    </header>
+
+    {%- set_global shown = 0 %}{% for p in config.extra.projects %}{% if p.listed %}{% set_global shown = shown + 1 %}{% endif %}{% endfor %}
+    {%- if shown > 0 %}
+    <h2 class="list-head">Projects</h2>
+    <ul class="projects">
+    {%- for p in config.extra.projects %}{% if p.listed %}
+      {%- set home = p.site | default(value=p.repo) %}
+      <li>
+        <span class="rune-word"><span aria-hidden="true">{{ p.runes }}</span><small><i>{{ p.word }}</i> · {{ p.gloss }}</small></span>
+        <span><a class="name" href="{{ home }}">{{ p.name }}</a><span class="desc">{{ p.description }}</span></span>
+        <span class="go">
+          {%- if p.site %}<a href="{{ p.site }}" aria-label="{{ p.name }} website">Site</a>{% endif %}
+          {%- if p.repo %}<a href="{{ p.repo }}" aria-label="{{ p.name }} on GitHub" title="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>{% endif -%}
+        </span>
+      </li>
+    {%- endif %}{% endfor %}
+    </ul>
+    {%- endif %}
+  </main>
+  <footer class="family-foot">
+    <span class="caps">The Veiled Project</span>
+    <a class="gh-link" href="https://github.com/veiledproject" aria-label="The Veiled Project on GitHub" title="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </footer>
+</div>
+<script src="/js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# The Veiled Project's website. `zola build` writes it to public/.
+base_url = "https://veiledproject.org"
+title = "The Veiled Project"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+# The projects the root page lists, in order. Each row is designed in
+# here; set `listed = false` to keep a project out of the page until it is
+# ready to be shown. `site` and `repo` are optional: the row goes to the
+# site where there is one, otherwise to the repository, and ends with a
+# link to each that is given.
+[[extra.projects]]
+name = "Huldra"
+runes = "ᚼᚢᛚᛏᛅ"
+word = "hulda"
+gloss = "concealment"
+description = "A private network for a small group of machines, with no central server."
+repo = "https://github.com/veiledproject/huldra"
+listed = false
+
+[[extra.projects]]
+name = "vurl"
+runes = "ᛋᚢᚴᛁᛅ"
+word = "sœkja"
+gloss = "to fetch"
+description = "A tool for anonymous transfers that accepts curl's command line."
+repo = "https://github.com/veiledproject/vurl"
+listed = false
+
+[[extra.projects]]
+name = "Underneath"
+runes = "ᚢᚾᛏᛁᚱ"
+word = "undir"
+gloss = "under"
+description = "A networking library for Rust in which every connection is anonymous by default."
+site = "https://underneath.dev/"
+repo = "https://github.com/veiledproject/underneath"
+listed = false
