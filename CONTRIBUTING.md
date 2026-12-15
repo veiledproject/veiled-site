@@ -29,6 +29,27 @@ link to <https://www.torproject.org>, a line saying the project is not
 endorsed or sponsored by, or affiliated with, the Tor Project, and the
 ™ mark on the first mention of Tor.
 
+## Commit messages
+
+Begin the first line with the area the change touches, then say what the
+change does, in the imperative and lowercase, with no full stop and
+within about 72 characters: `scene: slow the drift of the fog`. A change
+to the whole site names no area. After a blank line, explain why, where
+the first line does not say it. A pull request's title takes the same
+form, since a squash merge makes it the commit's first line.
+
+| Area | What it covers |
+|------|----------------|
+| `page` | The markup and text in `templates/` and `content/`. |
+| `projects` | The list of projects in `config.toml`. |
+| `style` | `static/css/`. |
+| `scene` | The animation in `static/js/page.js` and its styles. |
+| `icons` | The favicons, icons and web manifest in `static/`. |
+| `checks` | `checks/check.py`. |
+| `ci` | The workflow in `.github/workflows/`. |
+| `deps` | The pinned actions and the Zola image; Dependabot uses this area. |
+| `docs` | README.md, CONTRIBUTING.md and MAINTAINERS.md. |
+
 ## Adding a project
 
 Each project's site lives in a repository of its own, named
