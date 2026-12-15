@@ -36,4 +36,4 @@ gloss = "under"
 description = "A networking library for Rust in which every connection is anonymous by default."
 site = "https://underneath.dev/"
 repo = "https://github.com/veiledproject/underneath"
-listed = false
+listed = true
