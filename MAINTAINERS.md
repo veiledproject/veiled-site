@@ -3,4 +3,5 @@
 - Ilkka Myller ([@imyller](https://github.com/imyller)), founder and
   maintainer.
 
-Report anything as an issue in this repository.
+Issues and pull requests in this repository are open to its
+collaborators only.

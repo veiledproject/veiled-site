@@ -1,6 +1,7 @@
 # Contributing
 
-Thank you for helping with the website. A change is welcome when it keeps
+Issues and pull requests in this repository are open to its
+collaborators only. A change is welcome when it keeps
 the rules in [README.md](README.md): nothing loaded from another host,
 and pages that work without JavaScript and with reduced motion. The site
 is built with Zola, at the release named in
