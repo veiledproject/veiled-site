@@ -14,7 +14,7 @@ own; with none listed, it shows the project's name alone.
 | `static/css/site.css`, `static/css/tokens.css` | The styles shared by the family's websites. `site.css` imports `tokens.css`. |
 | `static/css/page.css` | How the root page shows the canvas beneath the ice. |
 | `static/js/page.js` | The root page's animation beneath the ice. |
-| `static/` | Zola copies this directory as it is, including the icons and web manifest. |
+| `static/` | Zola copies this directory as it is, including the icons, the web manifest and the image a shared link shows. |
 | `checks/check.py` | The checks every built page must pass. |
 | `.github/workflows/pages.yml` | Builds and deploys the site with GitHub Actions. |
 | `.github/zola/Dockerfile` | The Zola release the site is built with: its official image, pinned by digest. |
