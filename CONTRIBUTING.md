@@ -11,8 +11,8 @@ is built with Zola, at the release named in
 
 1. Edit the HTML in `templates/`. Put styles specific to this site in
    `static/css/page.css` and edit the animation in `static/js/page.js`.
-   Keep `static/css/site.css` and `static/css/tokens.css` identical across
-   the family's sites.
+   Keep `site.css`, `tokens.css` and `grain.svg` in `static/css/`
+   identical across the family's sites.
 2. Run `zola serve --interface 127.0.0.1` and look at the page at a wide
    and a narrow window, and with your system set to reduce motion.
 3. Run `zola build`, then `python3 checks/check.py` from the repository's

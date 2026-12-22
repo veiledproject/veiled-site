@@ -10,8 +10,9 @@ own; with none listed, it shows the project's name alone.
 | `config.toml` | Zola's settings, and the projects the root page lists: each with its rune word, description and links, and `listed` to show or hide its row. |
 | `content/_index.md` | The root page's entry; it holds no text of its own. |
 | `templates/index.html` | The root page and the loop that renders each listed project. |
+| `templates/partials/policy.html` | The policy that keeps the browser from loading anything from another host. |
 | `templates/404.html` | The page for an address that does not exist. |
-| `static/css/site.css`, `static/css/tokens.css` | The styles shared by the family's websites. `site.css` imports `tokens.css`. |
+| `static/css/site.css`, `static/css/tokens.css`, `static/css/grain.svg` | The styles, design tokens and sky texture shared by the family's websites. `site.css` imports `tokens.css`. |
 | `static/css/page.css` | How the root page shows the canvas beneath the ice. |
 | `static/js/page.js` | The root page's animation beneath the ice. |
 | `static/` | Zola copies this directory as it is, including the icons, the web manifest and the image a shared link shows. |
@@ -25,14 +26,17 @@ own; with none listed, it shows the project's name alone.
 
 `zola build` writes the site to `public/`, which is never committed. The
 pages are hand-written HTML in `templates/`; Zola fills in the few values
-they take.
+they take. Styles and scripts carry a hash of their content in their
+address, so a browser never pairs a new page with an old copy of them.
 
 Every page keeps these rules:
 
 - **It loads nothing from another host.** No web fonts, scripts, styles,
   images or analytics from elsewhere, so that no third party learns who
   reads the page. Text uses the fonts already on the reader's system, and
-  icons are drawn in the page or held in `data:` URLs.
+  icons are drawn in the page or held in `data:` URLs. The page's
+  Content-Security-Policy makes the browser refuse such a load, and the
+  checks look for one.
 - **It works without JavaScript.** Scripts add the animation; the text
   and the links work without them.
 - **It respects reduced motion.** A reader whose system asks for less
@@ -54,9 +58,10 @@ exactly the image the published site uses:
     docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/site" --workdir /site zola build
 
 The checks read `public/` only. They fail on an element left open, an id
-used twice, a link to an anchor or a file that does not exist, a page
-without a language or a title, a template value left unfilled, and
-anything that would be loaded from another host.
+used twice, a link or a loaded file that does not exist, a page without a
+language or a title, a template value left unfilled, a page without the
+Content-Security-Policy, and anything that would be loaded from another
+host.
 
 To look at the site while you change it:
 
