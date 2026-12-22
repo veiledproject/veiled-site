@@ -6,7 +6,7 @@
 {% include "partials/policy.html" %}
 <title>The Veiled Project</title>
 {%- set listed = "" %}{% for p in config.extra.projects %}{% if p.listed %}{% if listed %}{% set_global listed = listed ~ ", " %}{% endif %}{% set_global listed = listed ~ p.name %}{% endif %}{% endfor %}
-<meta name="description" content="Privacy by default. Open-source software for anonymous networking{% if listed %}: {{ listed }}{% endif %}.">
+<meta name="description" content="Privacy by default. Open-source software for anonymous networking.{% if listed %} Projects: {{ listed }}.{% endif %}">
 <link rel="canonical" href="{{ config.base_url }}/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#04060b">
