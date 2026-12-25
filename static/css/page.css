@@ -1,3 +1,7 @@
 /* The ice stays bare until the script sizes the canvas. It sets the width
    back to zero when the reader asks for reduced motion. */
 #lurk:not([width]), #lurk[width="0"] { display: none; }
+
+/* A project with a site and no public repository yet keeps the place of the
+   repository's icon, so that the links to the sites stay in one column. */
+.projects .go:not(:has(.gh)) { padding-inline-end: calc(var(--target) + var(--space-12)); }

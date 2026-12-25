@@ -11,6 +11,15 @@ generate_feeds = false
 # site where there is one, otherwise to the repository, and ends with a
 # link to each that is given.
 [[extra.projects]]
+name = "Huntu"
+runes = "ᚠᛅᛚᛏᚱ"
+word = "faldr"
+gloss = "hood"
+description = "A free VPN that makes your computer's connections anonymous."
+site = "https://huntu.io/"
+listed = true
+
+[[extra.projects]]
 name = "Huldra"
 runes = "ᚼᚢᛚᛏᛅ"
 word = "hulda"
