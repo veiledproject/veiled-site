@@ -15,7 +15,7 @@ name = "Huntu"
 runes = "ᚠᛅᛚᛏᚱ"
 word = "faldr"
 gloss = "hood"
-description = "A free VPN that makes your computer's connections anonymous."
+description = "A VPN that makes your computer's connections anonymous."
 site = "https://huntu.io/"
 listed = true
 
