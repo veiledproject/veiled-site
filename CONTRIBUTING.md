@@ -7,6 +7,10 @@ and pages that work without JavaScript and with reduced motion. The site
 is built with Zola, at the release named in
 [`.github/zola/Dockerfile`](.github/zola/Dockerfile).
 
+The Veiled Project's
+[code of conduct](https://github.com/veiledproject/.github/blob/main/CODE_OF_CONDUCT.md)
+applies here.
+
 ## Making a change
 
 1. Edit the HTML in `templates/`. Put styles specific to this site in
