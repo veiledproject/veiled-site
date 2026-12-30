@@ -19,8 +19,10 @@ applies here.
    identical across the family's sites.
 2. Run `zola serve --interface 127.0.0.1` and look at the page at a wide
    and a narrow window, and with your system set to reduce motion.
-3. Run `zola build`, then `python3 checks/check.py` from the repository's
-   root. It must report no problems.
+3. Run `zola build`, then `python3 checks/pages/files.py` from the repository's
+   root. It must report no problems. After a change to how a page looks
+   or behaves, run `node checks/pages/browser.mjs --shots shots public` too,
+   and look at the pictures.
 
 ## Writing
 
@@ -50,7 +52,7 @@ form, since a squash merge makes it the commit's first line.
 | `style` | `static/css/`. |
 | `scene` | The animation in `static/js/page.js` and its styles. |
 | `icons` | The favicons, icons and web manifest in `static/`. |
-| `checks` | `checks/check.py`. |
+| `checks` | `checks/`. |
 | `ci` | The workflow in `.github/workflows/`. |
 | `deps` | The pinned actions and the Zola image; Dependabot uses this area. |
 | `docs` | README.md, CONTRIBUTING.md and MAINTAINERS.md. |
